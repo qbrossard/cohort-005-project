@@ -162,8 +162,9 @@ export function FullLesson({
             />
           )}
 
-          {/* Note — under the video, so the Student can write while they watch */}
-          {currentUserId && <LessonNote note={note} />}
+          {/* Note — under the video, so the Student can write while they watch.
+              Keyed by lesson so moving to another lesson resets the draft. */}
+          {currentUserId && <LessonNote key={lesson.id} note={note} />}
 
           {/* Lesson Content */}
           {contentHtml && (
